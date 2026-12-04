@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+~$*.xlsx
+.~lock.*#
+Thumbs.db
+desktop.ini
+.DS_Store

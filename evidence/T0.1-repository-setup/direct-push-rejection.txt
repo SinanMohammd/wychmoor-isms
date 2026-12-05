@@ -1,0 +1,28 @@
+Test: direct push to the protected main branch (expected to be rejected)
+Date: 2026-12-04, about 23:46 UTC. A rejected push leaves no record on GitHub, so this time is taken from the working session.
+Executed by: repository owner's local Git client
+
+Commands:
+  $c = git commit-tree "HEAD^{tree}" -p HEAD -m "Ruleset test: direct push to main (expected to be rejected)"
+  git push origin "${c}:refs/heads/main"
+
+The test commit had no file changes (same tree as HEAD) and was never referenced by any branch.
+
+Output (verbatim):
+test commit: 37eb071485fcbb3f3d0458d0760c2921d4c261b7
+push exit: 1
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: Review all repository rules at https://github.com/SinanMohammd/wychmoor-isms/rules?ref=refs%2Fheads%2Fmain
+remote:
+remote: - Changes must be made through a pull request.
+remote:
+To https://github.com/SinanMohammd/wychmoor-isms.git
+ ! [remote rejected] 37eb071485fcbb3f3d0458d0760c2921d4c261b7 -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/SinanMohammd/wychmoor-isms.git'
+
+Post-test checks:
+- git ls-remote origin: refs/heads/main = 1af2d7a63ee8534eb04fc0e1f8e7a61568651bc8 (unchanged)
+- local main = origin/main = 1af2d7a63ee8534eb04fc0e1f8e7a61568651bc8
+- working tree clean; no branch or tag points to the test commit
+
+Not tested, on purpose: force push and branch deletion. If either test failed, it would rewrite or delete main.

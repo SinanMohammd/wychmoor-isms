@@ -1,0 +1,34 @@
+Test: tools/gen.py portable output path (PR #1, commit 3a692e91e96d20f66f857c6e2d60e0cafe0601ae)
+Date: 2026-12-05 (UTC)
+Environment: Windows 11, Python 3.11.0, local virtual environment with openpyxl 3.1.5 and et_xmlfile 2.0.0.
+The wheels were installed offline after their SHA-256 hashes were checked against PyPI metadata:
+  openpyxl-3.1.5-py2.py3-none-any.whl   5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2
+  et_xmlfile-2.0.0-py3-none-any.whl     7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+Local paths are replaced with <repo>.
+
+Approved outputs, git hash-object before and after every run (unchanged):
+  63f1ad11e53d72a7756d0a381a31effd0061cb9b  02-risk-management/risk-register.xlsx
+  0a2333cdeb1b56753ffc9cd773c7d7df5aabf2f3  02-risk-management/risk-register.md
+  a0e1664b6bd84ebdc843a4615997f783b79fc29e  03-statement-of-applicability/statement-of-applicability.xlsx
+  4e1b8b93deb06ab6cb55926ffd6ae299c9bf82a4  03-statement-of-applicability/statement-of-applicability.md
+
+Run 1: explicit output directory
+  python tools/gen.py <repo>/.gen-test/out
+  inherent {'High': 12, 'Medium': 7, 'Low': 1} residual {'Medium': 13, 'Low': 7} soa {'P': 50, 'I': 19, 'N': 23, 'X': 1}
+  cross-reference check OK
+  exit 0
+
+Run 2: default output path, using a copy of tools/ in <repo>/.gen-test/default-run/tools/ with no argument
+  python <repo>/.gen-test/default-run/tools/gen.py
+  same output as run 1, exit 0
+  Files were written only to <repo>/.gen-test/default-run/{02-risk-management,03-statement-of-applicability}/.
+  A snapshot of all repository files outside .git, .venv and .gen-test (path, size, modified time) was identical before and after.
+
+Comparison with the approved outputs (both runs):
+  Markdown: git diff --no-index found no differences (exit 0) for both files
+  Excel, every sheet, every cell value and formula (tools/compare_xlsx.py):
+    02-risk-management/risk-register.xlsx: 746 cells compared, 0 differences
+    03-statement-of-applicability/statement-of-applicability.xlsx: 938 cells compared, 0 differences
+  Negative control (run once, after run 1): comparing two different workbooks reported a mismatch, so the comparison detects differences.
+
+Not tested: running the original tools/gen.py with no argument, because it would overwrite the approved outputs.

@@ -7,7 +7,10 @@ from openpyxl.formatting.rule import CellIsRule
 from openpyxl.worksheet.datavalidation import DataValidation
 from data import RISKS, SOA
 
-OUT = "/mnt/project-files/iso27001-isms/"
+# Usage: python tools/gen.py [output_dir]  (default: the repository root, which overwrites the committed outputs)
+OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for sub in ("02-risk-management", "03-statement-of-applicability"):
+    os.makedirs(os.path.join(OUT, sub), exist_ok=True)
 HDR = PatternFill("solid", fgColor="1F3864")
 HF = Font(bold=True, color="FFFFFF")
 thin = Side(style="thin", color="BFBFBF")
@@ -131,7 +134,7 @@ for off, lc, ic in ((0, "G", "H"), (8, "O", "P")):
             cell.border = BORDER
 hm.column_dimensions["A"].width = 22
 hm.column_dimensions["I"].width = 22
-wb.save(OUT + "02-risk-management/risk-register.xlsx")
+wb.save(os.path.join(OUT, "02-risk-management", "risk-register.xlsx"))
 
 # ---------------- SoA ----------------
 STATUS = {"I": "Implemented", "P": "Partially implemented", "N": "Not implemented (planned)", "X": "Excluded"}
@@ -192,7 +195,7 @@ for c in "BCDEF":
     sm[f"{c}8"] = f"=SUM({c}4:{c}7)"
 sm["G8"] = "=IFERROR(C8/(B8-F8),0)"
 sm["G8"].number_format = "0%"
-wb.save(OUT + "03-statement-of-applicability/statement-of-applicability.xlsx")
+wb.save(os.path.join(OUT, "03-statement-of-applicability", "statement-of-applicability.xlsx"))
 
 # ---------------- Markdown mirrors for GitHub ----------------
 def md_escape(s):
@@ -210,7 +213,8 @@ res = Counter(band(r[12] * r[13]) for r in RISKS)
 lines += ["", "## Summary", "", "| Rating | Inherent | Residual target |", "|---|---|---|"]
 for b in ("Critical", "High", "Medium", "Low"):
     lines.append(f"| {b} | {inh.get(b, 0)} | {res.get(b, 0)} |")
-open(OUT + "02-risk-management/risk-register.md", "w").write("\n".join(lines) + "\n")
+with open(os.path.join(OUT, "02-risk-management", "risk-register.md"), "w", encoding="utf-8", newline="\n") as fh:
+    fh.write("\n".join(lines) + "\n")
 
 lines = ["# Statement of Applicability (Markdown view)", "", f"> {DISCLAIMER} Status reflects the fictional baseline gap assessment.", "",
          "Source of truth: [`statement-of-applicability.xlsx`](statement-of-applicability.xlsx).", ""]
@@ -224,7 +228,8 @@ lines.append(f"| **Total** | **{len(SOA)}** | **{tc['I']}** | **{tc['P']}** | **
 lines += ["", "## Controls", "", "| Control | Title | Applicable | Justification | Risks | Status | Notes |", "|---|---|---|---|---|---|---|"]
 for (cid, title, app, just, st, notes) in SOA:
     lines.append(f"| {cid} | {title} | {'Yes' if app=='Y' else 'No'} | {just} | {', '.join(risk_by_ctrl.get(cid, [])) or '-'} | {STATUS[st]} | {md_escape(notes)} |")
-open(OUT + "03-statement-of-applicability/statement-of-applicability.md", "w").write("\n".join(lines) + "\n")
+with open(os.path.join(OUT, "03-statement-of-applicability", "statement-of-applicability.md"), "w", encoding="utf-8", newline="\n") as fh:
+    fh.write("\n".join(lines) + "\n")
 
 print("inherent", dict(inh), "residual", dict(res), "soa", dict(tc))
 # sanity: every risk control ref exists in SoA and is applicable

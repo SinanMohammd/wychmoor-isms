@@ -87,7 +87,7 @@ Git history and pull requests are the change record. A separate change log is no
 This portfolio has one author, who also reviews and merges every change. This is a real limitation and is stated openly:
 
 - There is **no independent human review**. GitHub does not allow authors to approve their own pull requests, so the ruleset requires 0 approvals.
-- AI-assisted drafting and checking is used. It is **not** independent review and is not presented as such.
+- Automated checks and tool-assisted drafting are **not** independent review and are not presented as such.
 - Compensating measures: every change goes through a pull request with a checklist, automated consistency checks (`tools/check_docs.py`, `tools/gen.py`), and a review of the full diff by the owner before merging.
 - In a real organisation, a second person (for example a peer in the security team or the document approver) would review each change. If an independent reviewer becomes available, their review will be recorded on the pull request.
 

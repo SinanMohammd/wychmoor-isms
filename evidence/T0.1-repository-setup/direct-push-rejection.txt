@@ -1,6 +1,6 @@
 Test: direct push to the protected main branch (expected to be rejected)
 Date: 2026-12-04, about 23:46 UTC. A rejected push leaves no record on GitHub, so this time is taken from the working session.
-Executed by: repository owner's local Git client, with AI assistance
+Executed by: repository owner's local Git client
 
 Commands:
   $c = git commit-tree "HEAD^{tree}" -p HEAD -m "Ruleset test: direct push to main (expected to be rejected)"

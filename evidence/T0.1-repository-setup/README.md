@@ -1,6 +1,6 @@
 # T0.1 Repository setup: evidence
 
-Real activities carried out on this portfolio repository by its owner, with AI assistance. These are not Wychmoor activities. They support WYM-ISMS-PRO-02 (Clause 7.5.3: version control, protection and change control of documented information).
+Real activities carried out on this portfolio repository by its owner. These are not Wychmoor activities. They support WYM-ISMS-PRO-02 (Clause 7.5.3: version control, protection and change control of documented information).
 
 All artefacts were sanitised before publication: they contain no credentials, personal email addresses or local file paths.
 

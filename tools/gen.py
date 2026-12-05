@@ -201,7 +201,7 @@ wb.save(os.path.join(OUT, "03-statement-of-applicability", "statement-of-applica
 def md_escape(s):
     return str(s).replace("|", "\\|")
 
-lines = ["# Risk Register (Markdown view)", "", f"> {DISCLAIMER}", "",
+lines = ["# Risk Register (Markdown view of WYM-ISMS-REG-01 v0.1 DRAFT)", "", f"> {DISCLAIMER}", "",
          "Source of truth: [`risk-register.xlsx`](risk-register.xlsx). Scores use the 5x5 method in [`risk-assessment-methodology.md`](risk-assessment-methodology.md).", "",
          "| ID | Risk | Owner | Inherent (LxI) | Treatment | Annex A | Residual target (LxI) |",
          "|---|---|---|---|---|---|---|"]
@@ -216,7 +216,7 @@ for b in ("Critical", "High", "Medium", "Low"):
 with open(os.path.join(OUT, "02-risk-management", "risk-register.md"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write("\n".join(lines) + "\n")
 
-lines = ["# Statement of Applicability (Markdown view)", "", f"> {DISCLAIMER} Status reflects the fictional baseline gap assessment.", "",
+lines = ["# Statement of Applicability (Markdown view of WYM-ISMS-SOA-01 v0.1 DRAFT)", "", f"> {DISCLAIMER} Status reflects the fictional baseline gap assessment.", "",
          "Source of truth: [`statement-of-applicability.xlsx`](statement-of-applicability.xlsx).", ""]
 cnt = Counter((THEME[c[0].split(".")[0]], c[4]) for c in SOA)
 lines += ["## Summary", "", "| Theme | Controls | Implemented | Partial | Planned | Excluded |", "|---|---|---|---|---|---|"]

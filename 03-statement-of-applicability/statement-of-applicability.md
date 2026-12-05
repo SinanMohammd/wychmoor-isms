@@ -1,4 +1,4 @@
-# Statement of Applicability (Markdown view)
+# Statement of Applicability (Markdown view of WYM-ISMS-SOA-01 v0.1 DRAFT)
 
 > FICTIONAL SCENARIO - Wychmoor Ltd is not a real company. Portfolio artefact, not an audited implementation. Status reflects the fictional baseline gap assessment.
 

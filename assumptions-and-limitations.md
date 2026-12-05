@@ -22,7 +22,7 @@ This log records every assumption made in building the fictional scenario, so th
 | A-07 | Certification target: Stage 1 Q3 2027, Stage 2 Q4 2027; internal audit May 2027 | Dates in plans and objectives | Assumed |
 | A-08 | Microsoft 365 E3 licensing, with Defender for Office 365 P1 and Defender for Endpoint | Some planned controls (Purview DLP, PIM) may need E5 or add-ons in reality. That would be a cost decision for the fictional company | Assumed. Licensing should be verified if used in interviews |
 | A-09 | Only one Annex A control is excluded (8.30 Outsourced development) | Shows exclusion reasoning; most SaaS companies find nearly all controls applicable | Assumed |
-| A-10 | Company name **Wychmoor Ltd**, product **Wychmoor Source**, chosen 4 December 2026 after screening (see `name-screening/round-2-concept-and-name-screening.md` in the project files). Replaces an earlier working name that clashed with real companies | Avoids association with real organisations | Confirmed 2026-12-04 |
+| A-10 | Company name **Wychmoor Ltd**, product **Wychmoor Source**, chosen 4 December 2026 after screening. Replaces an earlier working name that clashed with real companies. The underlying name-screening notes are not included in this repository because they contain references to real organisations. The screening findings and resulting assumptions are documented here where relevant | Avoids association with real organisations | Confirmed 2026-12-04 |
 
 ## Known limitations of v1
 

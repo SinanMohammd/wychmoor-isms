@@ -36,12 +36,12 @@ The full profile is in [organisation-profile.md](01-context-and-scope/organisati
 |---|---|---|
 | [00-document-control](00-document-control/) | Document control procedure; document register | 7.5 |
 | [01-context-and-scope](01-context-and-scope/) | Organisation profile; context, interested parties and scope | 4.1 to 4.4 |
-| [02-risk-management](02-risk-management/) | Risk methodology; risk register (`.xlsx` and Markdown view) | 6.1.2, 6.1.3, 8.2, 8.3 |
+| [02-risk-management](02-risk-management/) | Risk methodology; risk register (`.xlsx` and Markdown view); traceability register | 6.1.2, 6.1.3, 8.2, 8.3 |
 | [03-statement-of-applicability](03-statement-of-applicability/) | Statement of Applicability (`.xlsx` and Markdown view) | 6.1.3 d |
 | [04-policies](04-policies/) | Information security policy and topic-specific policies | 5.2; A.5.1 and related controls |
 | [05-internal-audit](05-internal-audit/) | Audit programme, audit plan, checklist, nonconformity template | 9.2, 10.2 |
 | [06-interview-prep](06-interview-prep/) | Notes explaining key design decisions and likely review questions | - |
-| [tools](tools/) | Python scripts that generate the risk register and SoA workbooks from a single data source, compare workbooks and check document control | - |
+| [tools](tools/) | Python scripts that generate the risk register and SoA workbooks from a single data source, build the traceability register, compare workbooks and check document control | - |
 | [evidence](evidence/) | Sanitised evidence records for real activities on this repository, each with an evidence label | 7.5.3 |
 | [.github](.github/) | Pull request template used for changes to `main` | 7.5.2, 7.5.3 |
 
@@ -73,9 +73,9 @@ The documentation above is the design baseline. The next stage puts parts of the
 | **Documented only** | Described, but not put into practice |
 
 **Planned implementation and evidence-generation activities:**
-- **Document control (7.5):** version control for all ISMS documents, with changes made through reviewed pull requests and a protected main branch.
+- **Document control (7.5):** version control for all ISMS documents, with changes proposed through pull requests, validated with scripted checks run before each merge, and a protected main branch.
 - **ISMS management platform:** a self-hosted open-source GRC tool holding the risk register, applied controls, evidence links and audit records.
-- **Traceability:** a register linking each risk to its controls, policy clauses, implementation activities and evidence.
+- **Traceability:** a register linking each risk to its controls, policy clauses, implementation activities and evidence. A first version, [WYM-ISMS-REG-02](02-risk-management/traceability-register.md), is generated from the risk data and policy headers. It links each risk to its Annex A controls, explicitly related policies and planned treatment. Policy clause, implementation activity and evidence links are not yet included.
 - **Supporting registers:** information assets (A.5.9), legal and regulatory requirements (A.5.31) and suppliers (A.5.19).
 - **Technical controls with tests:** secure development controls on a demonstration code repository (A.8.4, A.8.8, A.8.28, A.8.32), a backup and restore test (A.8.13), and identity controls in a Microsoft 365 test tenant if one can be obtained free of charge (A.5.17, A.8.5).
 - **Operating the ISMS:** an incident response tabletop exercise (A.5.24 to A.5.27), supplier assessments based on suppliers' published assurance reports (A.5.19 to A.5.22), and metrics reporting against the ISMS objectives (9.1).

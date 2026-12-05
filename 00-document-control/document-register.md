@@ -2,7 +2,7 @@
 
 | Document ID | WYM-ISMS-REG-00 |
 |---|---|
-| Version | 0.1 DRAFT |
+| Version | 0.2 DRAFT |
 | Owner | Head of Security & Compliance |
 | Approver | ISMS Steering Group |
 | ISO/IEC 27001:2022 | Clause 7.5.1, 7.5.3 |
@@ -16,17 +16,17 @@
 
 | ID | Title | File | Version | Status | Owner | Approver | Review interval | Document approval |
 |---|---|---|---|---|---|---|---|---|
-| WYM-ISMS-REG-00 | Document Register | 00-document-control/document-register.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Not stated (gap G-01) | Pending |
-| WYM-ISMS-PRO-02 | Document Control Procedure | 00-document-control/document-control-procedure.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Not stated (gap G-01) | Pending |
-| WYM-ISMS-DOC-01 | Context, Interested Parties and Scope | 01-context-and-scope/context-interested-parties-scope.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group (CEO sign-off) | Not stated (gap G-01) | Pending |
-| WYM-ISMS-PRO-01 | Risk Assessment Methodology | 02-risk-management/risk-assessment-methodology.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Not stated (gap G-01) | Pending |
-| WYM-ISMS-REG-01 | Information Security Risk Register | 02-risk-management/risk-register.xlsx | 0.1 DRAFT | Draft | Not stated (gap G-02) | Not stated (gap G-02) | Not stated (gap G-01) | Pending |
-| WYM-ISMS-SOA-01 | Statement of Applicability | 03-statement-of-applicability/statement-of-applicability.xlsx | 0.1 DRAFT | Draft | Not stated (gap G-02) | Not stated (gap G-02) | Not stated (gap G-01) | Pending |
+| WYM-ISMS-REG-00 | Document Register | 00-document-control/document-register.md | 0.2 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-PRO-02 | Document Control Procedure | 00-document-control/document-control-procedure.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-DOC-01 | Context, Interested Parties and Scope | 01-context-and-scope/context-interested-parties-scope.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group (CEO sign-off) | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-PRO-01 | Risk Assessment Methodology | 02-risk-management/risk-assessment-methodology.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-REG-01 | Information Security Risk Register | 02-risk-management/risk-register.xlsx | 0.1 DRAFT | Draft | Not stated (gap G-02) | Not stated (gap G-02) | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-SOA-01 | Statement of Applicability | 03-statement-of-applicability/statement-of-applicability.xlsx | 0.1 DRAFT | Draft | Not stated (gap G-02) | Not stated (gap G-02) | Annual (PRO-02 section 8 default) | Pending |
 | WYM-ISMS-POL-01 | Information Security Policy | 04-policies/01-information-security-policy.md | 0.1 DRAFT | Draft | Head of Security & Compliance | CEO | Annually, or after significant change | Pending |
-| WYM-ISMS-POL-02 | Access Control Policy | 04-policies/02-access-control-policy.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Not stated (gap G-01) | Pending |
-| WYM-ISMS-POL-03 | Acceptable Use Policy | 04-policies/03-acceptable-use-policy.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Not stated (gap G-01) | Pending |
-| WYM-ISMS-POL-04 | Incident Management Policy | 04-policies/04-incident-management-policy.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Not stated (gap G-01) | Pending |
-| WYM-ISMS-AUD-01 | Internal Audit Programme and Plan | 05-internal-audit/internal-audit-programme-and-plan.md | 0.1 DRAFT | Draft | Head of Security & Compliance (programme manager) | ISMS Steering Group | Not stated (gap G-01) | Pending |
+| WYM-ISMS-POL-02 | Access Control Policy | 04-policies/02-access-control-policy.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-POL-03 | Acceptable Use Policy | 04-policies/03-acceptable-use-policy.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-POL-04 | Incident Management Policy | 04-policies/04-incident-management-policy.md | 0.1 DRAFT | Draft | Head of Security & Compliance | ISMS Steering Group | Annual (PRO-02 section 8 default) | Pending |
+| WYM-ISMS-AUD-01 | Internal Audit Programme and Plan | 05-internal-audit/internal-audit-programme-and-plan.md | 0.1 DRAFT | Draft | Head of Security & Compliance (programme manager) | ISMS Steering Group | Annual (PRO-02 section 8 default) | Pending |
 
 Generated views: `02-risk-management/risk-register.md` and `03-statement-of-applicability/statement-of-applicability.md` are produced by `tools/gen.py` from the same data as the workbooks above. They are views of REG-01 and SOA-01, not separate documents.
 
@@ -72,12 +72,12 @@ Repository change approvals (real) are recorded as merged pull requests on GitHu
 
 ## 5. Known gaps
 
-| ID | Gap | Planned resolution |
-|---|---|---|
-| G-01 | Only POL-01 states a review interval in its header. The other documents rely on the PRO-02 default (annual), which is not yet shown in their headers | Add review interval and status fields to all headers (PR B) |
-| G-02 | REG-01 and SOA-01 state no owner or approver, and their Markdown views carry no document ID | Add these to the generated headers in `tools/gen.py` (PR B) |
-| G-03 | POL-04 cites ISO/IEC 27035 and NIST SP 800-61 without an edition or revision | Confirm editions (PR B) |
-| G-04 | WYM-ISMS-AUD-01 checklist item 13 cites only Wychmoor's (fictional) SharePoint version history as evidence | Reword to distinguish the fictional record from this repository's real controls (PR B) |
-| G-05 | `assumptions-and-limitations.md` A-10 refers to a file that is not in this repository | Correct (PR B) |
-| G-06 | No traceability register links risks, controls, policies, activities and evidence | Create WYM-ISMS-REG-02 (PR C) |
-| G-07 | No independent human review of changes | Permanent limitation of a solo project, with compensating measures (PRO-02 section 7) |
+| ID | Gap | Status | Resolution |
+|---|---|---|---|
+| G-01 | The register showed review intervals as "Not stated" for documents whose headers give none, although PRO-02 section 8 sets an annual default | Closed | Register now shows "Annual (PRO-02 section 8 default)" where a header states no interval |
+| G-02 | REG-01 and SOA-01 state no owner or approver | Open | To be decided in Task 1.1. The Markdown views now carry the document ID and version (generated by `tools/gen.py`) |
+| G-03 | POL-04 cites ISO/IEC 27035 and NIST SP 800-61 without an edition or revision | Open | Confirm which editions POL-04 relies on |
+| G-04 | WYM-ISMS-AUD-01 checklist item 13 cites Wychmoor's SharePoint version history as evidence | Closed | Not a defect: the checklist describes Wychmoor's fictional audit of Wychmoor's fictional systems. PRO-02 section 2 separates these from this repository's real controls |
+| G-05 | `assumptions-and-limitations.md` A-10 referred to a file that is not in this repository | Closed | A-10 reworded to state that the screening notes are not included |
+| G-06 | No traceability register links risks, controls, policies, activities and evidence | Open | Create WYM-ISMS-REG-02 (PR C) |
+| G-07 | No independent human review of changes | Open | Permanent limitation of a solo project, with compensating measures (PRO-02 section 7) |

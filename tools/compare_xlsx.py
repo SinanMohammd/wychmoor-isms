@@ -31,8 +31,14 @@ def compare(a_path, b_path):
     return cells, diffs
 
 
+args = sys.argv[1:]
+if not args or len(args) % 2:
+    print("usage: python tools/compare_xlsx.py COMMITTED.xlsx GENERATED.xlsx [COMMITTED.xlsx GENERATED.xlsx ...]", file=sys.stderr)
+    print("error: expected one or more pairs of workbook paths", file=sys.stderr)
+    sys.exit(2)
+
 ok = True
-for committed, generated in zip(sys.argv[1::2], sys.argv[2::2]):
+for committed, generated in zip(args[0::2], args[1::2]):
     n, d = compare(committed, generated)
     print(f"{committed}: {n} cells compared, {len(d)} differences")
     for line in d[:50]:

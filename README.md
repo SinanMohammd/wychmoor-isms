@@ -43,7 +43,7 @@ The full profile is in [organisation-profile.md](01-context-and-scope/organisati
 | [06-interview-prep](06-interview-prep/) | Notes explaining key design decisions and likely review questions | - |
 | [tools](tools/) | Python scripts that generate the risk register and SoA workbooks from a single data source, compare workbooks and check document control | - |
 | [evidence](evidence/) | Sanitised evidence records for real activities on this repository, each with an evidence label | 7.5.3 |
-| [.github](.github/) | Pull request template used for every change to `main` | 7.5.2, 7.5.3 |
+| [.github](.github/) | Pull request template used for changes to `main` | 7.5.2, 7.5.3 |
 
 [assumptions-and-limitations.md](assumptions-and-limitations.md) records every scenario assumption and the known limitations of the current documentation.
 

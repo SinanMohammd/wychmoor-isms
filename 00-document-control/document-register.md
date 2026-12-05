@@ -51,7 +51,7 @@ Referenced only. Copies are not held, and copyrighted text is not reproduced (PR
 
 | Reference | Edition | Cited in |
 |---|---|---|
-| ISO/IEC 27001 | 2022 | All ISMS documents |
+| ISO/IEC 27001 | 2022 | All ISMS documents except REG-01 |
 | ISO/IEC 27002 | 2022 | README references only. Not cited in any ISMS document |
 | ISO/IEC 27005 | 2022 | PRO-01 |
 | ISO 19011 | 2018 | AUD-01 |
@@ -78,6 +78,6 @@ Repository change approvals (real) are recorded as merged pull requests on GitHu
 | G-02 | REG-01 and SOA-01 state no owner or approver, and their Markdown views carry no document ID | Add these to the generated headers in `tools/gen.py` (PR B) |
 | G-03 | POL-04 cites ISO/IEC 27035 and NIST SP 800-61 without an edition or revision | Confirm editions (PR B) |
 | G-04 | WYM-ISMS-AUD-01 checklist item 13 cites only Wychmoor's (fictional) SharePoint version history as evidence | Reword to distinguish the fictional record from this repository's real controls (PR B) |
-| G-05 | `assumptions-and-limitations.md` A-03 shows a corrupted pound sign, and A-10 refers to a file that is not in this repository | Correct (PR B) |
+| G-05 | `assumptions-and-limitations.md` A-10 refers to a file that is not in this repository | Correct (PR B) |
 | G-06 | No traceability register links risks, controls, policies, activities and evidence | Create WYM-ISMS-REG-02 (PR C) |
 | G-07 | No independent human review of changes | Permanent limitation of a solo project, with compensating measures (PRO-02 section 7) |

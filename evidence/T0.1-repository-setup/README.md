@@ -14,6 +14,6 @@ All artefacts were sanitised before publication: they contain no credentials, pe
 
 ## Limits of this evidence
 
-- **E-T0.1-03:** the ruleset export comes from GitHub's public API, which leaves out the bypass list for signed-out callers. The owner checked in the GitHub UI that the bypass list was empty (2026-12-04), but kept no screenshot. The rejected push also shows the owner, a repository admin, could not bypass the rule.
+- **E-T0.1-03:** the ruleset export comes from GitHub's public API, which leaves out the bypass list for signed-out callers. The owner checked in the GitHub UI that the bypass list was empty (2026-12-04), but kept no screenshot. The rejected push is consistent with the owner, a repository admin, having no "always" bypass. It does not by itself prove the bypass list is empty.
 - **E-T0.1-03:** force-push and deletion blocking are configured (see the JSON) but were deliberately not tested.
 - **E-T0.1-04:** the local test working files (virtual environment, downloaded wheels and generated outputs) are not published. The log summarises them.

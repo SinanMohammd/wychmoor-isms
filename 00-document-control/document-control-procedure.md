@@ -63,7 +63,7 @@ Each controlled Markdown document starts with a header table giving at least: Do
 
 | Version | Meaning |
 |---|---|
-| `0.x DRAFT` | Not yet approved. The minor number increases with each published draft |
+| `0.x DRAFT` | Not yet approved. The minor number increases once for each merged pull request that changes the document |
 | `1.0` | First approved version. Requires a recorded document approval (section 3) |
 | `1.x` | Approved minor change: corrections or clarifications that do not change requirements. Owner approval |
 | `2.0`, `3.0` … | Approved major change: requirements, scope or responsibilities change. Full approval as for `1.0` |
@@ -75,7 +75,7 @@ Each controlled Markdown document starts with a header table giving at least: Do
 Since the ruleset was introduced on 4 December 2026, all changes reach `main` only through a pull request. The `main` branch is protected by a GitHub ruleset that requires a pull request and blocks force pushes and branch deletion (evidence: [E-T0.1-03](../evidence/T0.1-repository-setup/README.md)).
 
 1. Create a branch from the latest `main`.
-2. Make the change. Update the version in the document header and the Document Register when a document's content changes.
+2. Make the change. If the pull request changes a document's content, increase its version once (section 5) in the document header and the Document Register.
 3. Run the repository checks: `python tools/check_docs.py`.
 4. Open a pull request using the [template](../.github/pull_request_template.md). State the documents affected, the version changes, the evidence labels claimed and the checks run.
 5. The repository owner reviews and merges the pull request.
@@ -94,7 +94,7 @@ This portfolio has one author, who also reviews and merges every change. This is
 ## 8. Review
 
 - Each document is reviewed at least **annually**, and after any significant change to the organisation, its risks or its systems, unless its header states a different interval.
-- Review dates are set once a document is first approved. Until then, the Document Register shows them as not set.
+- Review dates are set once a document is first approved. Until then, no review dates are recorded.
 - A review that leads to no change is still recorded in the Document Register.
 
 ## 9. Evidence and records
@@ -109,7 +109,7 @@ Evidence records show that something was done. Every record carries exactly one 
 | **Documented only** | Described, but not put into practice |
 
 - Evidence is stored under `evidence/<task-id>-<short-name>/`, with a `README.md` listing each record, its date, label and artefacts.
-- Records are retained for the life of the repository. Git history protects them against undetected change (A.5.33).
+- Records are retained for the life of the repository (A.5.33). Git history records committed changes to these records. Branch protection restricts how `main` can be changed (pull request required, force pushes and deletion blocked), but a repository admin can still alter or disable the ruleset, so it does not prevent every possible change.
 - **Sanitisation.** This repository is public. Before evidence is committed, remove credentials, tokens, personal email addresses, local file-system paths and any personal data. Keep only what is needed to support the claim. `tools/check_docs.py` scans `evidence/` for common leaks, but it does not replace a manual check.
 
 ## 10. Classification and publication

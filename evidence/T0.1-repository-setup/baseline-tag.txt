@@ -1,0 +1,21 @@
+Record: annotated tag v1.2-baseline on the original baseline commit
+Tag created and pushed: 2026-12-04T23:12:04Z (tagger timestamp)
+
+Commands:
+  git tag -a v1.2-baseline -m "ISMS v1.2 approved baseline" 978fe176e11c3d761f4e4a554cedef3511650720
+  git push origin refs/tags/v1.2-baseline
+
+Verification:
+  git rev-parse "v1.2-baseline^{commit}"
+  978fe176e11c3d761f4e4a554cedef3511650720
+
+  git ls-remote origin refs/tags/v1.2-baseline "refs/tags/v1.2-baseline^{}"
+  d40ce5baa01a8c224a8b784b6f3570fc578b0f21	refs/tags/v1.2-baseline
+  978fe176e11c3d761f4e4a554cedef3511650720	refs/tags/v1.2-baseline^{}
+
+  git tag --list
+  v1.2-baseline
+
+Re-checked unchanged on 2026-12-05 after PR #1 was merged.
+
+Note: the tag marks a repository snapshot. It does not mean that any document has received a Wychmoor document approval (WYM-ISMS-PRO-02 section 5).

@@ -34,13 +34,16 @@ The full profile is in [organisation-profile.md](01-context-and-scope/organisati
 
 | Folder | Contents | ISO/IEC 27001:2022 |
 |---|---|---|
+| [00-document-control](00-document-control/) | Document control procedure; document register | 7.5 |
 | [01-context-and-scope](01-context-and-scope/) | Organisation profile; context, interested parties and scope | 4.1 to 4.4 |
 | [02-risk-management](02-risk-management/) | Risk methodology; risk register (`.xlsx` and Markdown view) | 6.1.2, 6.1.3, 8.2, 8.3 |
 | [03-statement-of-applicability](03-statement-of-applicability/) | Statement of Applicability (`.xlsx` and Markdown view) | 6.1.3 d |
 | [04-policies](04-policies/) | Information security policy and topic-specific policies | 5.2; A.5.1 and related controls |
 | [05-internal-audit](05-internal-audit/) | Audit programme, audit plan, checklist, nonconformity template | 9.2, 10.2 |
 | [06-interview-prep](06-interview-prep/) | Notes explaining key design decisions and likely review questions | - |
-| [tools](tools/) | Python scripts that generate the risk register and SoA workbooks from a single data source | - |
+| [tools](tools/) | Python scripts that generate the risk register and SoA workbooks from a single data source, compare workbooks and check document control | - |
+| [evidence](evidence/) | Sanitised evidence records for real activities on this repository, each with an evidence label | 7.5.3 |
+| [.github](.github/) | Pull request template used for every change to `main` | 7.5.2, 7.5.3 |
 
 [assumptions-and-limitations.md](assumptions-and-limitations.md) records every scenario assumption and the known limitations of the current documentation.
 

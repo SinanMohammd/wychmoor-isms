@@ -8,7 +8,7 @@
 |---|---|---|---|
 | | | | |
 
-- [ ] Document headers and the [Document Register](../00-document-control/document-register.md) updated where a controlled document's content changed
+- [ ] Document headers and the Document Register (`00-document-control/document-register.md`) updated where a controlled document's content changed
 - [ ] No document is moved to `1.0` or later without a recorded document approval (WYM-ISMS-PRO-02 section 3)
 
 ## Evidence

@@ -72,7 +72,7 @@ Each controlled Markdown document starts with a header table giving at least: Do
 
 ## 6. Creating and changing documents
 
-All changes reach `main` only through a pull request. The `main` branch is protected by a GitHub ruleset that requires a pull request and blocks force pushes and branch deletion (evidence: [E-T0.1-03](../evidence/T0.1-repository-setup/README.md)).
+Since the ruleset was introduced on 4 December 2026, all changes reach `main` only through a pull request. The `main` branch is protected by a GitHub ruleset that requires a pull request and blocks force pushes and branch deletion (evidence: [E-T0.1-03](../evidence/T0.1-repository-setup/README.md)).
 
 1. Create a branch from the latest `main`.
 2. Make the change. Update the version in the document header and the Document Register when a document's content changes.
